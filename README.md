@@ -4,7 +4,7 @@ CPSC 4900 - Yale University Senior Project (Department of Computer Science).
 
 Author: Jerry Huang · Advisor: Dr. Marynel Vázquez · Annotation collaborator: Humphrey Xu
 
-This project reconstructs Zoom screen recordings of AI-assisted writing sessions from a prior study (Mai Blaustein, Yale senior thesis) into turn-level records, categorizes every turn, and labels how users reacted to each agent response.
+This project reconstructs Zoom screen recordings of AI-assisted writing sessions from a prior study (Mai Blaustein, Yale Senior Thesis) into turn-level records, categorizes every turn, and labels how users reacted to each agent response.
 The recordings, annotations and survey data are not included.
 
 ## Repository layout
