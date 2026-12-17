@@ -1,0 +1,82 @@
+<View>
+  <Header value="Session Recording" />
+  <Video name="video" value="$humanMachineDialogue" timelineHeight="250" />
+
+  <Header value="Conversation" />
+  <TimelineLabels name="conversation_timeline" toName="video">
+    <Label value="User turn" background="#2563EB" />
+    <Label value="Agent turn" background="#7C3AED" />
+  </TimelineLabels>
+  <TextArea
+    name="conversation_text"
+    toName="video"
+    perRegion="true"
+    placeholder="Transcribe the visible user or agent message."
+  />
+
+  <Header value="Attachments and Recommendations" />
+  <TimelineLabels name="attachment_timeline" toName="video">
+    <Label value="User attachment" background="#D97706" />
+    <Label value="Agent recommendation" background="#DB2777" />
+  </TimelineLabels>
+  <TextArea
+    name="attachment_details"
+    toName="video"
+    perRegion="true"
+    placeholder="Record type, filename or title/URL, and a concise visible description when needed."
+  />
+
+  <Header value="Selected Canvas Context" />
+  <TimelineLabels name="ask_gemini_timeline" toName="video">
+    <Label value="Ask Gemini request" background="#9333EA" />
+  </TimelineLabels>
+  <Choices
+    name="selection_visibility"
+    toName="video"
+    perRegion="true"
+    choice="single-radio"
+    required="true"
+    visibleWhen="region-selected"
+    whenTagName="video"
+    whenLabelValue="Ask Gemini request"
+  >
+    <Choice value="full" />
+    <Choice value="partial" />
+    <Choice value="unreadable" />
+  </Choices>
+  <Choices
+    name="selection_type"
+    toName="video"
+    perRegion="true"
+    choice="single-radio"
+    required="true"
+    visibleWhen="region-selected"
+    whenTagName="video"
+    whenLabelValue="Ask Gemini request"
+  >
+    <Choice value="text" />
+    <Choice value="image" />
+    <Choice value="mixed" />
+    <Choice value="unknown" />
+  </Choices>
+  <TextArea
+    name="selected_canvas_context"
+    toName="video"
+    perRegion="true"
+    placeholder="Transcribe the selected canvas content when readable."
+  />
+
+  <Header value="Canvas" />
+  <TimelineLabels name="canvas_timeline" toName="video">
+    <Label value="Canvas state" background="#059669" />
+  </TimelineLabels>
+  <TextArea
+    name="canvas_state"
+    toName="video"
+    perRegion="true"
+    placeholder="Transcribe the canvas content visible at this timestamp. Add [TRUNCATED] if the visible content is incomplete."
+  />
+
+  <Header value="Instructions" />
+  <Text name="instructions" value="Create user and agent turn regions first. Add a Canvas state point at the end of each turn when canvas content is visible, then transcribe that content. Add [TRUNCATED] if the visible content is incomplete. Add attachment regions at the moment an attachment or recommendation appears. Add an Ask Gemini request region from selection start through request submission." />
+</View>
